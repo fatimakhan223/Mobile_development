@@ -5,115 +5,116 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: Task1());
+    return const MaterialApp(home: Task1());
   }
 }
 
-class Task1 extends StatelessWidget {
+// 1. The Widget Class
+class Task1 extends StatefulWidget {
   const Task1({super.key});
+
+  @override
+  State<Task1> createState() => _Task1State();
+}
+
+// 2. The State Class (Where logic and the UI live)
+class _Task1State extends State<Task1> {
+  bool isFollowed = false;
+  int score = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: AppBar(
-      //   title: Text("Profile page"),
-      //   backgroundColor: Colors.deepPurple,
-      //   actions: [
-      //     Padding(
-      //       padding: (EdgeInsets.only(right: 20)),
-      //       child: CircleAvatar(
-      //         radius: 20,
-      //         backgroundImage: AssetImage("images/profile.png"),
-      //       ),
-      //     ),
-      //   ],
-      // ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Card(
-                elevation: 8,
-                color: Colors.deepPurple,
-                child: SizedBox(
-                  height: 50,
-                  width: double.infinity,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(Icons.favorite, size: 30, color: Colors.white),
-                      Icon(Icons.share, size: 30, color: Colors.white),
-                      Icon(Icons.download, size: 30, color: Colors.white),
-                    ],
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Container(
+              width: double.infinity,
+              margin: const EdgeInsets.all(20),
+              color: Colors.blue,
+              child: const CircleAvatar(
+                radius: 50,
+                // Ensure "assets/" is added and "/" is removed from the start
+                backgroundImage: AssetImage("assets/images/about.png"),
+              ),
+            ),
+            const Text(
+              "Fatima",
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const Text(
+              "Flutter Developer",
+              style: TextStyle(fontSize: 16, color: Colors.grey),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: Container(
+                    height: 50,
+                    color: Colors.blueAccent,
+                    child: const Center(
+                      child: Text(
+                        "Flex = 2",
+                        style: TextStyle(fontSize: 20, color: Colors.white),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Card(
-                elevation: 6,
-                color: Colors.amber,
-                child: SizedBox(
-                  height: 50,
-                  width: double.infinity,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(Icons.home, size: 30, color: Colors.white),
-                      Icon(Icons.search, size: 30, color: Colors.white),
-                      Icon(Icons.settings, size: 30, color: Colors.white),
-                    ],
+                const SizedBox(width: 10.0),
+                Expanded(
+                  flex: 1,
+                  child: Container(
+                    height: 50,
+                    color: Colors.blueGrey,
+                    child: const Center(
+                      child: Text(
+                        "Flex = 1",
+                        style: TextStyle(fontSize: 20, color: Colors.white),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              Card(
-                elevation: 5,
-                color: Colors.green,
-                child: SizedBox(
-                  height: 50,
-                  width: double.infinity,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      Icon(Icons.phone, size: 30, color: Colors.white),
-                      Icon(Icons.message, size: 30, color: Colors.white),
-                      Icon(Icons.email, size: 30, color: Colors.white),
-                    ],
-                  ),
-                ),
-              ),
+              ],
+            ),
+            const SizedBox(height: 20.0),
+            ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  isFollowed = !isFollowed; // Toggle the follow state
+                });
+              },
+              child: Text(isFollowed ? "Unfollow" : "Follow"),
+            ),
 
-              SizedBox(height: 20),
-              Text("Task2"),
-              Divider(color: Colors.grey, thickness: 2, height: 10),
+            // Task icon button for like and score
+            const SizedBox(height: 20.0),
 
-              Container(
-                padding: EdgeInsets.all(20),
-                margin: EdgeInsets.symmetric(vertical: 50, horizontal: 20),
-                color: Colors.blue,
+            Card(
+              elevation: 5,
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
               ),
-              Text("Symmetric margin"),
-              Container(
-                margin: EdgeInsets.symmetric(vertical: 50, horizontal: 10),
-                color: Colors.orange,
-                height: 20,
+              child: ListTile(
+                leading: const CircleAvatar(
+                  backgroundColor: Color.fromRGBO(255, 82, 82, 1),
+                  child: Icon(Icons.favorite, color: Colors.white),
+                ),
+                title: const Text("Profile Statistics"),
+                subtitle: Text("Total Likes: $score"),
+                trailing: IconButton(
+                  icon: const Icon(Icons.add_circle, color: Colors.blue),
+                  onPressed: () {
+                    setState(() {
+                      score++;
+                    });
+                  },
+                ),
               ),
-              SizedBox(height: 20),
-              Text("only leftside margin"),
-              Container(
-                margin: EdgeInsets.only(left: 10),
-                color: Colors.purple,
-                height: 20,
-              ),
-              SizedBox(height: 20),
-              Divider(color: Colors.grey, thickness: 2, height: 10),
-              Text("Task3"),
-              // CircleAvatar(
-              //   radius: 50,
-              //   backgroundImage: NetworkImage(
-              //     "https://tse3.mm.bing.net/th/id/OIP.Ukq-bhi6C21PJZ2MkOyn6AHaEJ?pid=Api&P=0&h=220",
-              //   ),
-              // ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
